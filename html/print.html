@@ -93,8 +93,8 @@
 <p>Le but de ce TD est de se familiariser avec Rust et de démontrer l'utilité du parallélisme
 de données en parallélisant une simulation de la diffusion de la chaleur en 2D.</p>
 <p>Si ce n'est pas déjà fait, nous vous demandons de faire le tutoriel d'introduction et de
-prendre connaissance des différentes constructions disponibles présentés dans le <a href="https://doc.rust-lang.org/book/second-edition/">rust
-book</a>. En cas de difficulté, nous avons listé des ressources utiles pour
+prendre connaissance des différentes constructions disponibles présentées dans le <a href="https://doc.rust-lang.org/book/second-edition/">rust
+book</a>. En cas de difficultés, nous avons listé des ressources utiles pour
 coder en Rust sur <a href="ressources.html">cette page</a>. Vous pouvez ensuite passer à l'Exercice
 1.1.</p>
 <a class="header" href="print.html#prise-en-main-de-rust" id="prise-en-main-de-rust"><h1>Prise en main de Rust</h1></a>
@@ -134,12 +134,12 @@ fn test_partial_sums() {
 <p>Le but de cet exercice est de simuler la propagation de la chaleur dans un matériau
 uniforme, en deux dimensions. Pour cela, on commencera par écrire une version séquentielle
 du calcul avant de le paralléliser.</p>
-<a class="header" href="print.html#affichage-de-la-carte-de-temperature" id="affichage-de-la-carte-de-temperature"><h2>Affichage de la carte de temperature</h2></a>
+<a class="header" href="print.html#affichage-de-la-carte-de-température" id="affichage-de-la-carte-de-température"><h2>Affichage de la carte de température</h2></a>
 <p>La première étape est de créer un projet qui affiche un image dans un fenêtre. Pour cela,
 nous utiliserons les bibliothèques:</p>
 <ul>
 <li><a href="https://crates.io/crates/piston_window">piston_window</a> pour afficher une fenêtre graphique,</li>
-<li><a href="https://crates.io/crates/image">image</a> pour créer un image à partir de la distribution de la température,
+<li><a href="https://crates.io/crates/image">image</a> pour créer une image à partir de la distribution de la température,
 et</li>
 <li><a href="https://crates.is/crates/fps_counter">fps_counter</a> pour compter le nombre d'images produites par seconde.</li>
 </ul>
@@ -303,14 +303,14 @@ fn small_step(old_temp: &amp;Vec&lt;Vec&lt;f64&gt;&gt;, new_temp: &amp;mut Vec&l
 #}</code></pre></pre>
 <p>On ne peux pas afficher la carte de température à chaque pas de calcul car cela
 consommerait trop de ressources. À la place, on fait plusieurs appels à <code>small_step</code> dans
-chaque appel de la fonction <code>step</code> passé à display. Le nombre de petits pas de calcul
+chaque appel de la fonction <code>step</code> passée à display. Le nombre de petits pas de calcul
 sera défini par la constante <code>SMALL_STEP</code>.</p>
 <pre><pre class="playpen"><code class="language-rust">
 # #![allow(unused_variables)]
 #fn main() {
 const SMALL_STEP: usize = 32;
 #}</code></pre></pre>
-<p><strong>Question 4.</strong> Modifier la fonction <code>main</code> pour simuler l'équation de la chaleur. On
+<p><strong>Question 4.</strong> Modifiez la fonction <code>main</code> pour simulez l'équation de la chaleur. On
 initialisera la carte de température à <code>-1</code>. Pour échanger les valeurs de l'ancienne de la
 nouvelle carte de température, vous pourrez utiliser la fonction
 <a href="https://doc.rust-lang.org/std/mem/fn.swap.html"><code>std::mem::swap</code></a></p>
@@ -322,13 +322,13 @@ paramètre pour voire comment évolue la distribution de la chaleur.</p>
 optimisé et donc anormalement lent.</p>
 <a class="header" href="print.html#parallélisation-du-code" id="parallélisation-du-code"><h2>Parallélisation du code</h2></a>
 <p>On va maintenant paralléliser les fonctions <code>small_step</code> et <code>temp_to_image</code> afin
-d'accélérer la simulation. Pour cela, nous utiliserons la bibliothèque <a href="https://crates.io/crates/rayon">rayon</a>i
+d'accélérer la simulation. Pour cela, nous utiliserons la bibliothèque <a href="https://crates.io/crates/rayon">rayon</a>
 vue en cours.  Il faut donc ajouter une dépendance à la version <code>0.8</code> de rayon dans le
 fichier <code>Cargo.toml</code>. Nous vous invitons fortement à consulter la
 <a href="https://docs.rs/rayon/">documentation</a> de rayon et notamment les pages sur les traits
 <a href="https://docs.rs/rayon/0.8.2/rayon/iter/trait.ParallelIterator.html">ParallelIterator</a> et <a href="https://docs.rs/rayon/0.8.2/rayon/iter/trait.IndexedParallelIterator.html">IndexedParallelIterator</a>
 qui indiquent les opérations que l'on peux effectuer sur un itérateur parallèle et sur un
-itérateur parallèle indéxé. On rappelle que pour utiliser rayon, il faut importer le
+itérateur parallèle indexé. On rappelle que pour utiliser rayon, il faut importer le
 prélude de rayon dans le contexte:</p>
 <pre><pre class="playpen"><code class="language-rust">
 # #![allow(unused_variables)]
@@ -338,7 +338,8 @@ use rayon::prelude::*;
 <p><strong>Question 5.</strong> Écrivez un version parallèle de <code>small_step</code> que vous nommerez
 <code>small_step_par</code> et modifiez la fonction <code>main</code> pour l'utiliser. Vérifiez que vous
 améliorez bien la vitesse de simulation.</p>
-<p><strong>Question 6.</strong> De même, parallélisez la fonction <code>temp_to_image</code>.</p>
+<p><strong>Question 6.</strong> De même, parallélisez la fonction <code>temp_to_image</code> dans une nouvelle
+fonction <code>temp_to_image_par</code>.</p>
 <p>On veux maintenant mesurer de façon précise le gain de performance apporté par le
 parallélisme. Pour cela, on va benchmarker la fonction <code>small_step</code> en isolation.
 Pour mesurer le temps d'exécution, on utilisera les fonctionnalités de benchmarking de
@@ -387,7 +388,7 @@ optimisations dans le code généré) ou release (avec optimisations, mais plus 
 compiler). L'exécutable généré se trouve dans <code>target/debug/</code> ou <code>target/release/</code>.</li>
 <li><code>cargo run</code> et <code>cargo run --release</code> pour compiler et exécuter le code.</li>
 </ul>
-<p>Les bibliothèques produite par la communauté Rust sont publiées sur le site
+<p>Les bibliothèques produites par la communauté Rust sont publiées sur le site
 <a href="https://crates.io">crates.io</a>. Ce site fourni des options de recherche pour trouver les bibliothèques
 répondant à vos besoins. Une fois une bibliothèque trouvée, vous pouvez l'ajouter comme
 dépendance de votre projet en modifiant le fichier <code>Cargo.toml</code> à la racine de votre
@@ -420,6 +421,7 @@ fn add_vec(lhs: &amp;Vec&lt;u32&gt;, rhs: &amp;Vec&lt;u32&gt;) -&gt; Vec&lt;u32&
   lhs.iter().zip(rhs).map(|(lhs, rhs)| lhs+rhs).collect()
 }
 
+/// A benchmark for the `add_vec` function.
 #[bench]
 fn bench_add_vec(bencher: &amp;mut Bencher) {
     // Initialize the benchmark data.

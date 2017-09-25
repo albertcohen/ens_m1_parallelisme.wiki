@@ -112,6 +112,7 @@ fn add_vec(lhs: &amp;Vec&lt;u32&gt;, rhs: &amp;Vec&lt;u32&gt;) -&gt; Vec&lt;u32&
   lhs.iter().zip(rhs).map(|(lhs, rhs)| lhs+rhs).collect()
 }
 
+/// A benchmark for the `add_vec` function.
 #[bench]
 fn bench_add_vec(bencher: &amp;mut Bencher) {
     // Initialize the benchmark data.
